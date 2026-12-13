@@ -3,17 +3,35 @@ using System.Text;
 
 namespace FizzBuzz;
 
+/// <summary>
+/// Holds the output string and the total replacement count returned by
+/// <see cref="FizzBuzzDetector.GetOverlappings"/>.
+/// </summary>
 public class Result
 {
     public string Output { get; set; } = string.Empty;
     public int Count { get; set; }
 }
 
+/// <summary>
+/// Processes the input string using a single "while" loop to identify words and build the modified output.
+/// It uses a single "StringBuilder" to construct the result efficiently while preserving the original
+/// whitespace and punctuation. For each word it identifies the start and end positions, checks whether it
+/// contains at least one alphanumeric character, increments the word counter, and uses a switch expression
+/// to pick the replacement: every 3rd word "Fizz", every 5th word "Buzz", every 15th word "FizzBuzz".
+/// The replacement count is incremented once for each modified word.
+/// </summary>
 public class FizzBuzzDetector
 {
     private const int MinLength = 7;
     private const int MaxLength = 100;
 
+    /// <summary>
+    /// Returns a "Result" object containing the output string and the total replacement count.
+    /// Runs in O(n) time and O(n) space.
+    /// </summary>
+    /// <param name="input">The input string to process, between 7 and 100 characters long.</param>
+    /// <returns>The modified output string and the number of words that were replaced.</returns>
     public Result GetOverlappings(string input)
     {
         if (input == null)
